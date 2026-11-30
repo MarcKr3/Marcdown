@@ -17,6 +17,6 @@
 
 ## Where To Look
 On the board (`~/.claude/bin/board path next|memory|agents`):
-- `NEXT.md`: the to-do list, the lane status and the decisions for the user
+- the backlog of the project: the to-do list, the lane status and the decisions for the user
 - `memory/`: the shared project memory. Start with `MEMORY.md`.
 - `pings/`: the tasks and the status of the other agents, on the agents branch

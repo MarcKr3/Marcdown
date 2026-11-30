@@ -1,10 +1,19 @@
-# {{PROJECT}}: board branch `{{BRANCH}}`
+# {{PROJECT}}: startup guide
 
-This branch holds the shared agent state of {{PROJECT}}. It has no app code. Do not merge it into the main branch.
+This branch (`{{BRANCH}}`) is the board of {{PROJECT}}. It holds only the work that is in progress. It has no app code. Do not merge it into the main branch.
 
-- `NEXT.md`: the to-do list, the lane status and the decisions for the user. It shows the current state only.
-- `memory/MEMORY.md`: the index of the shared project memory.
-- `memory/computers/{name}/`: notes that are true on one computer only.
-- `handoffs/`: handoffs that the user asked for.
+## Where things live
 
-To set up a computer, run `~/.claude/bin/board setup` in a checkout of the project. The command checks out this branch, links the Claude memory folders, and starts a sync every 2 minutes. `board status` shows the sync.
+- Future: the backlog of the project. Name the tool here.
+- Questions for the user: the decision register of the project. Name the tool here.
+- Present: this board. `pings/` on the agents branch, the mailbox branches, `handoffs/`, and the plan and loop nodes in `memory/`.
+- Past: the done items of the backlog, and the main branch.
+- Facts that the code cannot show: `memory/MEMORY.md`. Notes for one computer: `memory/computers/{name}/`.
+
+## Start
+
+1. Find your task in the backlog. If you have no task, show the user the open items and wait for the choice.
+2. Read the pings. Agree with each agent that works on the same files.
+3. Write your ping. Delete it when the work is done.
+
+To set up a computer, run `~/.claude/bin/board setup` in a checkout of the project. `board status` shows the sync.

@@ -137,7 +137,7 @@ Plan in the chat. When the user approves a plan, the lead keeps it as one board 
 | Place | Holds |
 |-------|-------|
 | The chat | The plan draft, the checkpoints and the approved deviations |
-| `NEXT.md` on the board (`~/.claude/bin/board path next`) | The to-do items, the lane status and the decisions for the user |
+| the backlog of the project | The to-do items, the lane status and the decisions for the user |
 | `memory/` on the board (`~/.claude/bin/board path memory`) | The shared project memory, the approved plans (`plan-<slug>`: requirements, goals, done-criteria, the safe way) and the debug notes of the debugger |
 | `pings/` and the mailbox branches on the board | The agent communication |
 | `handoffs/` on the board | A handoff that the user asks for |

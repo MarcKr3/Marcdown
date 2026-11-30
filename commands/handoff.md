@@ -31,12 +31,12 @@ If `$ARGUMENTS` is empty:
 
 ---
 
-**The handoff is a short pointer, not a full history.** `NEXT.md`, the memory and the pings on the board keep the state. The handoff gives only:
+**The handoff is a short pointer, not a full history.** The backlog, the memory and the pings keep the state. The handoff gives only:
 
 1. The current task, in one sentence.
 2. The next action, so that the new session knows what to do first.
 3. The blockers and the open questions.
 4. The reason for the handoff: context pressure, drift, end of the day or a change of task.
 
-Do not copy information that `NEXT.md`, the memory or the pings already have. Keep the handoff short.
+Do not copy information that the backlog, the memory or the pings already have. Keep the handoff short.
 A new handoff replaces the old handoff with the same name. The handoff shows the state now. It is not a log.

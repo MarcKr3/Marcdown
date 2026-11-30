@@ -59,7 +59,8 @@ If the user stops the interview, install nothing and stop.
 2. Run the installer: `bash <NEW>/install.sh --yes`. The `--yes` flag skips the confirmation prompt of the installer, because the user already approved in step 3.
 3. Put back each "Keep mine" file from the temporary folder.
 4. Make each "Merge" file with the user. Show the result before you write it.
-5. If the installer fails, tell the user the error and the state of `~/.claude`. Do not try again without the approval of the user.
+5. On macOS, remove the quarantine mark from the installed scripts: `xattr -dr com.apple.quarantine ~/.claude/bin 2>/dev/null || true`. macOS can put this mark on files that an app writes, and then it blocks the scripts (`operation not permitted`), the board hooks included. Do this step also when step 2 failed.
+6. If the installer fails, tell the user the error and the state of `~/.claude`. Do not try again without the approval of the user.
 
 ## 5. Report
 

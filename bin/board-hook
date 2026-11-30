@@ -80,7 +80,7 @@ case "$event" in
         # A board write: a path in a board folder, or a shell command that names one.
         hit=0
         while IFS= read -r d; do [ -n "$d" ] && case "$input" in *"$d"*) hit=1; break ;; esac; done < "$nd/dirs" 2>/dev/null
-        case "$input" in *pings/*|*messages/*|*NEXT.md*|*"board path"*) hit=1 ;; esac
+        case "$input" in *pings/*|*messages/*|*"board path"*) hit=1 ;; esac
         case "$input" in *"gh pr merge"*|*"git push"*) hit=1 ;; esac
         [ "$hit" = 1 ] && b touched --session "$sid" --path "$(field file_path)" --command "$input" >/dev/null 2>&1 ;;
     esac

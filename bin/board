@@ -148,7 +148,6 @@ write_template() { # kind dir branch
     next)
       mkdir -p "$dir/memory/computers" "$dir/handoffs"; : > "$dir/memory/computers/.keep"; : > "$dir/handoffs/.keep"
       [ -e "$dir/README.md" ] || sed "s#{{PROJECT}}#$name#g; s#{{BRANCH}}#$branch#g" "$TEMPLATES/next-README.md" > "$dir/README.md"
-      [ -e "$dir/NEXT.md" ] || sed "s#{{PROJECT}}#$name#g" "$TEMPLATES/NEXT.md" > "$dir/NEXT.md"
       [ -e "$dir/memory/MEMORY.md" ] || sed "s#{{PROJECT}}#$name#g" "$TEMPLATES/MEMORY.md" > "$dir/memory/MEMORY.md" ;;
     agents)
       mkdir -p "$dir/pings"; : > "$dir/pings/.keep"
@@ -735,7 +734,7 @@ cmd_touched() {
     case "$path" in "$dir"/*) hit=1 ;; esac
     case "$cmd" in *"$dir"*|*"$(basename "$dir")"*) hit=1 ;; esac
   done < <(board_branches | sort -u)
-  case "$cmd" in *"board path"*|*pings/*|*messages/*|*NEXT.md*) hit=1 ;; esac
+  case "$cmd" in *"board path"*|*pings/*|*messages/*) hit=1 ;; esac
   # The ping file that a session writes gives its agent name.
   if valid_sid "$sid"; then
     name="$(printf '%s\n' "$path" | sed -n 's#.*/pings/\([A-Za-z0-9._-]*\)\.md$#\1#p')"

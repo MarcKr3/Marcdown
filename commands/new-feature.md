@@ -24,7 +24,7 @@ The user can override this. Examples: "no worktree", "work in main", "use a work
    - If the arguments give a clear feature name, use it.
    - If the arguments are file paths or are not clear, find the name in Stage 1.
 2. If `$ARGUMENTS` gives file paths, read all of the files. They are the specifications, notes or references of the user for the feature.
-3. Read `NEXT.md` on the board (`~/.claude/bin/board path next`). Find the items that touch this feature.
+3. Read the backlog of the project. Find the items that touch this feature.
 4. If the user gave files, write this analysis:
 
 ```markdown
@@ -37,7 +37,7 @@ The user can override this. Examples: "no worktree", "work in main", "use a work
 - [What the documents state about the feature]
 
 ### Integration points
-- [How the feature connects to the existing codebase and to the items in NEXT.md]
+- [How the feature connects to the existing codebase and to the items in the backlog]
 
 ### Open questions
 - [What the user must make clear before the next stage]
@@ -124,7 +124,7 @@ Launch the built-in Plan agent with the requirements of Stage 2 and the codebase
 - For each goal, how to know that the goal is reached.
 - The way to each goal, with its safety points: the risks, what must not break, and how to go back.
 - The tasks on each way. The tasks agree with the codebase patterns of Stage 3.
-- The dependencies on other items in `NEXT.md`. The plan does not change those items.
+- The dependencies on other items in the backlog of the project. The plan does not change those items.
 
 Give the plan to the user in the chat.
 
@@ -137,7 +137,7 @@ Give the plan to the user in the chat.
 1. Get the memory folder with `~/.claude/bin/board path memory`. If the board is not set up, do the one-time project setup of `~/.claude/CLAUDE.md` first. Then continue.
 2. Write the approved plan as one memory node `plan-<slug>.md`, in strict STE. Give it this frontmatter: `name: plan-<slug>`, a one-line `description`, and `metadata.type: project`. The node holds the approved requirements (ID, text and acceptance criteria), the goals, how to know that each goal is reached, and the safe way to each goal.
 3. Add one line to `MEMORY.md` that points to the node. End the line with the date.
-4. Write the tasks of the plan as to-do items in `NEXT.md` on the board. Each item names its goal and points to `plan-<slug>`.
+4. Write the tasks of the plan as to-do items in the backlog of the project. Each item names its goal and points to `plan-<slug>`.
 5. Delete the node and its line in `MEMORY.md` when the work is done.
 
 Then tell the user:
@@ -148,7 +148,7 @@ FEATURE READY
 Feature: [Name]
 Requirements: in the plan node
 Plan: memory node plan-<slug> on the board
-To-do items: NEXT.md on the board
+To-do items: the backlog of the project
 ```
 
 Do not start the work. The user decides when the work starts.

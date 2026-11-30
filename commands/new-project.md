@@ -176,8 +176,8 @@ Give the roadmap and the Phase 1 plan to the user in the chat.
 1. Get the memory folder with `~/.claude/bin/board path memory`. If the board is not set up, do the one-time project setup of `~/.claude/CLAUDE.md` first. Then continue.
 2. Write the approved plan as one memory node `plan-<slug>.md`, in strict STE. Give it this frontmatter: `name: plan-<slug>`, a one-line `description`, and `metadata.type: project`. The node holds the approved requirements (ID, text and acceptance criteria), the goals, how to know that each goal is reached, the safe way to each goal, and the phases.
 3. Add one line to `MEMORY.md` that points to the node. End the line with the date.
-4. Write the phases and the tasks of Phase 1 as to-do items in `NEXT.md` on the board (`~/.claude/bin/board path next`). Each item names its goal and points to `plan-<slug>`.
-5. When a later phase starts, add its tasks to the node and to `NEXT.md`. Delete the node and its line in `MEMORY.md` when the work is done.
+4. Write the phases and the tasks of Phase 1 as to-do items in the backlog of the project. Each item names its goal and points to `plan-<slug>`.
+5. When a later phase starts, add its tasks to the node and to the backlog of the project. Delete the node and its line in `MEMORY.md` when the work is done.
 
 Then tell the user:
 
@@ -188,7 +188,7 @@ Project: [Name]
 Phases: [N]
 Current: Phase 1, [Name]
 Plan: memory node plan-<slug> on the board
-To-do items: NEXT.md on the board
+To-do items: the backlog of the project
 ```
 
 Do not start the work. The user decides when the work starts.
